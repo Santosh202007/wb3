@@ -1,0 +1,167 @@
+WEEK 3 — BLOCKCHAIN PRACTICAL
+Blocks, transactions and chain linking
+Observation book and viva guide
+
+Name: _____________________  Roll no.: _____________________
+Date of your practical: _____________________
+
+HOW TO USE
+1. Write the aim and your own prediction BEFORE running each program.
+2. Write the corresponding Python program from the supplied file. Write the
+   shared chain.py program once at the beginning of Week 3, unless your
+   instructor requires a different format.
+3. Run the program in VS Code. Write your actual output from the terminal.
+4. Use the observations and results below to explain what you saw.
+   They are reference explanations; verify them during your own practical.
+5. The sample output file is only for checking your results. Do not present
+   that file or its mining times as work run on your own computer.
+
+MAIN PROGRAM — chain.py
+Aim: To create a three-block blockchain using SHA-256, proof of work,
+transactions, and hash linking.
+Software: Python 3, VS Code.
+Program: Copy chain.py.
+The initial chain contains SYSTEM -> Asha (100), Asha -> Ravi (50),
+and Ravi -> Meena (20). Block 0 has a previous hash of 64 zeros.
+
+EXPERIMENT 1 — Hash fingerprints
+Aim: To observe how a small input change affects a SHA-256 hash.
+Program: exp1.py
+Prediction prompt: Will the hashes of Blockchain and blockchain match?
+Will a large input change the hash length?
+My prediction: ___________________________________________
+My actual output: ________________________________________
+Observation: Changing the capital B to lowercase produces a different
+hash. SHA-256 still gives 64 hexadecimal characters for the large input.
+Result: SHA-256 generates fixed-length fingerprints that are highly
+sensitive to changes in input.
+
+EXPERIMENT 2 — Transactions
+Aim: To hash transactions and compute account balances from history.
+Program: exp2.py
+Prediction prompt: Will changing 50 to 51 change the transaction hash?
+Calculate Asha, Ravi and Meena's balances from the three transactions.
+My prediction: ___________________________________________
+My actual output: ________________________________________
+Observation: The transaction fingerprints differ. Asha has 50,
+Ravi has 30, and Meena has 20 in the original chain.
+Result: Transaction content determines the hash, and account balances
+can be derived by replaying the transaction history.
+
+EXPERIMENT 3 — Blocks and linking
+Aim: To verify the previous-hash links in a three-block blockchain.
+Program: exp3.py
+Prediction prompt: Does each block's prev_hash match its predecessor?
+Will the unchanged blockchain pass validation?
+My prediction: ___________________________________________
+My actual output: ________________________________________
+Observation: Each block's prev_hash is the hash of the preceding block.
+The genesis block has no predecessor and stores zeros instead.
+Result: The original chain is valid and linked by hashes.
+
+EXPERIMENT 4 — Tampering
+Aim: To observe the effects of editing an old transaction and re-mining.
+Program: exp4.py
+Prediction prompt: Predict what happens at each step A, B, C and D.
+A: Edit 50 to 500. B: Recalculate the hash without mining.
+C: Re-mine block 1. D: Re-mine block 2.
+My prediction: ___________________________________________
+My actual output: ________________________________________
+Observation:
+A. The changed contents no longer match the recorded hash.
+B. The recalculated hash does not meet proof-of-work difficulty.
+C. The next block stores the old hash of block 1, so its link is broken.
+D. Re-mining block 2 repairs the links and the original validator passes.
+   However, Asha now has a negative balance of -400.
+Result: Tampering changes a block hash and forces later blocks to be
+re-mined. Valid hash links alone do not establish honest transactions.
+
+EXPERIMENT 5 — Mining difficulty
+Aim: To measure the effect of difficulty on mining attempts and time.
+Program: exp5.py
+Prediction prompt: What happens to work as more leading zeros are
+required? Why?
+My prediction: ___________________________________________
+My actual output (record your own timings):
+Difficulty    Attempts    Time (seconds)
+1             ________    _____________
+2             ________    _____________
+3             ________    _____________
+4             ________    _____________
+5             ________    _____________
+Observation: A higher difficulty generally requires more hashing work.
+Each extra required hexadecimal zero increases the expected work by
+16 times. Actual elapsed time varies by computer.
+Result: Proof-of-work becomes computationally more expensive as the
+difficulty increases.
+
+CHALLENGE 1 — Add block 3 with two transactions
+Aim: To extend the blockchain by mining and appending a new block.
+Program: challenge1.py
+Transactions used: Asha -> Meena (10) and Ravi -> Asha (5).
+Prediction prompt: Will the new block link correctly? What will the
+three balances be after the two transactions?
+My prediction: ___________________________________________
+My actual output: ________________________________________
+Observation: Block 3 links to the hash of block 2. The updated
+balances are Asha = 45, Ravi = 25 and Meena = 30.
+Result: A correctly mined and linked new block keeps the chain valid.
+
+CHALLENGE 2 — Delete block 1
+Aim: To detect a broken link after removing an intermediate block.
+Program: challenge2.py
+Prediction prompt: Will removing block 1 leave a valid chain?
+My prediction: ___________________________________________
+My actual output: ________________________________________
+Observation: The old block 2 moves to list position 1 but still points
+to the deleted block's hash instead of block 0.
+Result: The validator detects the broken link and reports an invalid
+chain.
+
+CHALLENGE 3 — Insufficient balance validation (stretch)
+Aim: To reject transactions that exceed the sender's available funds.
+Program: challenge3.py
+Algorithm:
+1. Validate the original hash links and proof of work.
+2. Initialize an empty balance dictionary.
+3. Replay transactions in block order.
+4. Reject a non-SYSTEM sender whose amount exceeds their balance.
+5. Deduct the amount from the sender and credit the receiver.
+6. Return valid only if all checks pass.
+Prediction prompt: Will a normal chain pass? Can Asha send 500 when
+she has only 50? Will re-mining hide overspending from this validator?
+My prediction: ___________________________________________
+My actual output: ________________________________________
+Observation: Valid transactions pass. Overspending is rejected even
+when the hashes, links and mining proofs are correct.
+Result: Checking running balances prevents overspending in this model.
+Real systems also need signatures, consensus and issuance rules.
+
+VIVA QUESTIONS AND SHORT ANSWERS
+1. Why does changing one amount change the block hash?
+   Transactions are part of the data used to calculate the block hash.
+2. Which field links a block to the previous block?
+   prev_hash.
+3. What is a nonce?
+   A value that is varied until the block hash meets the difficulty rule.
+4. Why is recalculating the hash after tampering not sufficient?
+   The new hash may lack proof of work, and the next block still refers
+   to the old hash. Later blocks must also be re-mined.
+5. Does a valid chain prove that every transaction is honest?
+   No. The original lab does not check signatures or balances.
+6. What is the genesis block?
+   The first block, which has no predecessor.
+7. How long is a SHA-256 hash in hexadecimal?
+   64 characters, representing 256 bits.
+8. What happens when difficulty increases by one?
+   The expected mining work increases by a factor of 16.
+
+BEFORE ASSESSMENT
+[ ] Predictions written before execution.
+[ ] All 5 experiments run and recorded.
+[ ] All 3 challenges run and recorded.
+[ ] Actual terminal output and screenshots saved as required.
+[ ] GitHub repository uploaded and URL ready.
+[ ] Ready to explain linking, mining, tampering and overspending.
+
+Source: Week 3 hands-on lab supplied by the instructor.
